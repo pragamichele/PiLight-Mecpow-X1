@@ -19,6 +19,10 @@ interfaccia in italiano. La lingua si sceglie dal menu 🌐.
 
 Other lasers behave as in the official version: the new settings are off unless you set them.
 
+**[Download the Windows test version](https://github.com/pragamichele/PiLight-Mecpow-X1/releases/tag/x1-v7)**: read its
+safety notes first. If PiLight offers an update, don't install it: it would be the official version, without these
+changes.
+
 ## Settings for the X1
 
 Add the laser by hand with these values (Laser Settings):
@@ -55,7 +59,7 @@ settings, so burn a square, measure it and correct them for yours.
 The output numbers and the command that sets them were found by examining the Mecpow software and its settings files,
 with Claude's help. No Mecpow code is included. The changes are under the same licenses as PiLight (MIT or Apache-2.0).
 
-There is no ready-made download here: build it as described below.
+The Windows test version is built by GitHub from this code. For Mac or Linux, build it as described below.
 
 ---
 
