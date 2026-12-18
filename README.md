@@ -9,6 +9,13 @@ It adds what the **Mecpow X1** needs: a desktop galvo engraver with two lasers i
 - **Laser source per layer:** each layer burns with *Blue* or *Infrared*, so one job can use both, one after the other.
 - **Separate mirror scales** for the infrared source.
 - **Exhaust fan:** a card output that is on while a job burns and off at its end or on Stop.
+- **Material Test with either source:** pick *Blue* or *Infrared*, with starting speeds that suit it and frequencies
+  kept within the laser's range.
+- **Italian interface:** menus, toolbars, panels and dialogs, written with Claude's help. The help pages and some
+  error messages are still in English.
+
+**In italiano:** versione non ufficiale di PiLight per la Mecpow X1 a doppio laser (blu 10 W + infrarosso 2 W), con
+interfaccia in italiano. La lingua si sceglie dal menu 🌐.
 
 Other lasers behave as in the official version: the new settings are off unless you set them.
 
@@ -35,8 +42,8 @@ settings, so burn a square, measure it and correct them for yours.
 | | |
 |---|---|
 | Blue laser, orientation, fan | Work on a real X1, with a build based on 0.28.1 |
-| Infrared, and both sources in one job | Not yet properly checked |
-| This 0.29.1 version | Passes the automatic tests, not yet run on the laser |
+| Infrared | Marks, and is aligned with the blue, with a build based on 0.28.1 |
+| This 0.29.1 version, with the new Material Test | Passes the automatic tests, not yet run on the laser |
 
 ## Safety
 
