@@ -1,0 +1,33 @@
+# Builds the Windows app for the Mecpow X1 from this fork's code and publishes it as a pre-release, for each x1-v* tag.
+name: PiLight for Mecpow X1
+on:
+  push:
+    tags: ["x1-v*"]
+permissions:
+  contents: write
+jobs:
+  windows:
+    runs-on: windows-latest
+    timeout-minutes: 75
+    steps:
+      - run: git config --global core.autocrlf false
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: rustup update stable
+      - run: npm ci
+      - run: cargo test -p pilight-core --lib bsl
+      - run: npx tauri build --no-bundle
+      - name: Publish
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -e
+          exe="pilight-${GITHUB_REF_NAME}.exe"
+          cp target/release/pilight.exe "$exe"
+          sum=$(sha256sum "$exe" | cut -d' ' -f1)
+          { cat .github/x1-release-notes.md; echo; echo "SHA-256 of \`$exe\`: \`$sum\`"; } > notes.md
+          gh release create "$GITHUB_REF_NAME" "$exe" --repo "$GITHUB_REPOSITORY" --verify-tag --prerelease \
+            --title "Mecpow X1, test version ${GITHUB_REF_NAME#x1-} (unofficial)" --notes-file notes.md

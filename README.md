@@ -41,9 +41,8 @@ settings, so burn a square, measure it and correct them for yours.
 
 | | |
 |---|---|
-| Blue laser, orientation, fan | Work on a real X1, with a build based on 0.28.1 |
-| Infrared | Marks, and is aligned with the blue, with a build based on 0.28.1 |
-| This 0.29.1 version, with the new Material Test | Passes the automatic tests, not yet run on the laser |
+| Blue, infrared, fan, Stop, Material Test | Work on a real X1 with this 0.29.1 version |
+| Orientation, infrared aligned with the blue | Right on the same X1, with the earlier 0.28.1 version |
 
 ## Safety
 
