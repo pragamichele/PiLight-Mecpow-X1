@@ -19,7 +19,7 @@ interfaccia in italiano. La lingua si sceglie dal menu 🌐.
 
 Other lasers behave as in the official version: the new settings are off unless you set them.
 
-**[Download the Windows test version](https://github.com/pragamichele/PiLight-Mecpow-X1/releases/tag/x1-v7)**: read its
+**[Download the Windows test version](https://github.com/pragamichele/PiLight-Mecpow-X1/releases/tag/x1-v8)**: read its
 safety notes first. If PiLight offers an update, don't install it: it would be the official version, without these
 changes.
 
@@ -46,6 +46,7 @@ settings, so burn a square, measure it and correct them for yours.
 | | |
 |---|---|
 | Blue, infrared, fan, Stop, Material Test | Work on a real X1 with this 0.29.1 version |
+| USB webcam over the bed | Aligning and Take photo work from v8 on |
 | Orientation, infrared aligned with the blue | Right on the same X1, with the earlier 0.28.1 version |
 
 ## Safety
