@@ -2,7 +2,10 @@
 PiLight 0.29.1. Not made or endorsed by Mecpow or by PiLight's author. For any other laser, use the
 [official PiLight](https://pilight.app).
 
-Tried by one person on one X1: blue, infrared, the exhaust fan and Stop work.
+Tried by one person on one X1: blue, infrared, the exhaust fan, Stop and a USB webcam work.
+
+**New in v8:** a USB webcam over the bed no longer freezes or gets lost while it's being aligned, and you can choose its
+picture size. If you aligned a webcam with v7, align it again.
 
 **Before you burn**
 - The infrared beam is **invisible**. Wear glasses for both 455 nm and 1064 nm, and keep the lid closed.
@@ -21,6 +24,8 @@ Tried by one person on one X1: blue, infrared, the exhaust fan and Stop work.
 - PiLight **non controlla il sensore del coperchio**: non contare su quello per fermare il laser.
 - Non lasciare mai il laser da solo. Inizia con un lavoro piccolo al 5 % su uno scarto e controlla che **Ferma** funzioni.
 - Non si installa: scarica l'.exe e avvialo. Windows può mostrare un avviso, perché il file non è firmato.
+- **Novità della v8:** la webcam USB non si blocca e non si perde più durante l'allineamento, e se ne può scegliere la
+  risoluzione. Se l'avevi allineata con la v7, rifai l'allineamento.
 - Se PiLight propone un aggiornamento, **non installarlo**: sarebbe la versione ufficiale, senza le modifiche per la X1.
 
 Built by GitHub from this repository's code, under the same licenses as PiLight (MIT or Apache-2.0).

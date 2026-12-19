@@ -4,9 +4,9 @@ on:
   workflow_dispatch:
     inputs:
       version:
-        description: Version, such as x1-v7
+        description: Version, such as x1-v8
         required: true
-        default: x1-v7
+        default: x1-v8
 permissions:
   contents: write
 jobs:
