@@ -4,7 +4,7 @@ import { open } from "@tauri-apps/plugin-dialog";
 import { autoK1, calibrate, type CameraCalib } from "../lib/camera";
 import { findSquares, squareLayout } from "../lib/camSquares";
 import { addAlignSquares, removeAlignSquares } from "../lib/alignSquares";
-import { PHOTO, XTOOL_CAM, closeCamera, grabFrame, isStill, lastBlobs, listCameras, surveyXtool, loadPhoto, openCamera, refreshXtool, saveCalibs, snapXtool, sourceElement, updateOverlay } from "../lib/cameraRuntime";
+import { CAMERA_SIZES, PHOTO, XTOOL_CAM, cameraError, cameraSize, closeCamera, freshFrame, openDeviceId, setCameraSize, grabFrame, isStill, lastBlobs, listCameras, surveyXtool, loadPhoto, openCamera, refreshXtool, saveCalibs, snapXtool, sourceElement, updateOverlay } from "../lib/cameraRuntime";
 import { X1_SURVEY_V, x1CalibAt, x1ModelFromBlobs, x1Place, x1Predict } from "../lib/xcamAlign";
 import { capsFor } from "../lib/caps";
 import { Num, PopSelect } from "./fields";
@@ -31,6 +31,7 @@ export function CameraAlign() {
   const [step, setStep] = useState<Step>("source");
   const [cams, setCams] = useState<{ id: string; label: string }[]>([]);
   const [err, setErr] = useState("");
+  const [size, setSize] = useState<string>(cameraSize());
   const [frame, setFrame] = useState<ImageData | null>(null);
   const [clicks, setClicks] = useState<Pt[]>([]);
   const [k1, setK1] = useState(0);
@@ -60,6 +61,9 @@ export function CameraAlign() {
     }
     if (getState().cameraDevice === XTOOL_CAM) setState({ cameraDevice: "" });
     listCameras().then(setCams).catch(() => setCams([]));
+    // the camera chosen before: its picture straight away
+    const before = getState().cameraDevice;
+    if (before && !isStill(before)) openCamera(before).then(() => setState({}), (e) => setErr(cameraError(e))).finally(() => setSize(cameraSize()));
   }, [openState]);
 
   // live preview element
@@ -113,7 +117,9 @@ export function CameraAlign() {
         await loadPhoto(path);
       } else {
         await openCamera(id);
-        setCams(await listCameras()); // labels appear after permission
+        setCams(await listCameras()); // labels and ids appear after permission
+        // before it, the list had no ids: keep the real one, or the alignment couldn't find its camera again
+        setState({ cameraDevice: id || openDeviceId() });
       }
       setFrame(null);
       setHover(null);
@@ -121,7 +127,7 @@ export function CameraAlign() {
       setErr("");
       setState({});
     } catch (e) {
-      setErr(`${e}`.includes("NotAllowed") ? t("Camera access was refused. Allow PiLight in System Settings → Privacy & Security → Camera, then try again.") : t("Could not open the camera: {e}", { e: String(e) }));
+      setErr(cameraError(e));
     }
   };
 
@@ -136,6 +142,18 @@ export function CameraAlign() {
         return setErr(String(e).replace(/^Error: /, ""));
       }
       setSnapping(false);
+    }
+    // a camera over the bed: opened again if it was lost while the squares burned, and a picture from now
+    if (device !== XTOOL_CAM && device !== PHOTO && device) {
+      setSnapping(true);
+      try {
+        await openCamera(device);
+        await freshFrame();
+      } catch (e) {
+        return setErr(e instanceof DOMException ? cameraError(e) : String(e).replace(/^Error: /, ""));
+      } finally {
+        setSnapping(false);
+      }
     }
     const f = grabFrame();
     if (!f) return setErr(t("No image yet — pick a camera or a photo first."));
@@ -287,6 +305,17 @@ export function CameraAlign() {
                     options={[...cams.map((c) => ({ value: c.id, label: c.label })), { value: PHOTO, label: t("Use a photo of the bed…") }]}
                   />
                   <button className="btn small" onClick={() => listCameras().then(setCams)}>↻</button>
+                </div>
+              )}
+              {!xtoolCam && device !== PHOTO && (
+                <div className="row">
+                  <span>{t("Picture size")}</span>
+                  <PopSelect
+                    value={size}
+                    onChange={(v) => { setCameraSize(v); setSize(v); if (device) void useCamera(device); }}
+                    options={CAMERA_SIZES.map((v) => ({ value: v, label: v.replace("x", " × ") }))}
+                  />
+                  <span className="muted-text">{t("Smaller if the camera stops or isn't found. Align again after changing it.")}</span>
                 </div>
               )}
               {snapping && <div className="muted-text busy-line"><span className="spinner" />{t("Taking a photo — the head homes and the lights come on. Keep the lid closed…")}</div>}
